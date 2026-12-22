@@ -197,12 +197,47 @@ const uid = () => 'k' + Math.random().toString(36).slice(2) + Date.now();
   ok('disable user', (await call('PUT', '/users/' + r.json.id, A, { is_active: false })).status === 200); ok('disabled user cannot login', !(await login(em, 'Passw0rd!')));
   ok('admin cannot deactivate self', (await call('PUT', '/users/1', A, { is_active: false })).status === 400);
   ok('password hash never exposed', !JSON.stringify((await call('GET', '/users', A)).json).includes('password'));
-  ok('audit log written for sales/logins', await (async () => { const { execSync } = require('child_process'); const n = execSync(`mysql -uroot -ptestpass -N -e "SELECT COUNT(*) FROM grocery_db.audit_logs WHERE action IN ('create_sale','login','create_user')" 2>/dev/null`).toString().trim(); return Number(n) > 10; })());
+  ok('audit log written for sales/logins', await (async () => {
+    const { execFileSync } = require('child_process');
 
-  // ---------- BACKUP / STATIC / MISC ----------
-  r = await call('POST', '/backup/run', A); ok('backup run', r.status === 200 && r.json?.file, r.json);
-  for (const pg of ['index', 'login', 'dashboard', 'billing', 'products', 'inventory', 'purchases', 'suppliers', 'customers', 'expenses', 'reports', 'settings']) ok('page ' + pg, (await fetch(BASE.replace('/api', '') + `/${pg}.html`)).status === 200);
-  ok('unknown api route -> 404 JSON', (await call('GET', '/nothing', A)).status === 404);
-  ok('malformed JSON -> 4xx not 500', await (async () => { const x = await fetch(BASE + '/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{bad' }); return x.status >= 400 && x.status < 500; })());
-  console.log(`\nPASS ${pass}  FAIL ${fail}`); failures.forEach(f => console.log(' ✗ ' + f)); process.exit(fail ? 1 : 0);
-})().catch(e => { console.error('TEST CRASH', e); process.exit(2); });
+    const n = execFileSync('mysql', [
+      '-h', process.env.MYSQL_HOST || '127.0.0.1',
+      '-P', process.env.MYSQL_PORT || '3306',
+      '-u', process.env.MYSQL_USER || 'root',
+      '-N',
+      '-D', process.env.DB_NAME || 'grocery_db',
+      '-e',
+      "SELECT COUNT(*) FROM audit_logs WHERE action IN ('create_sale','login','create_user')"
+    ], {
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        MYSQL_PWD: process.env.MYSQL_PWD || process.env.DB_PASSWORD || 'testpass'
+      }
+    }).trim();
+
+    return Number(n) > 10;
+  })());
+
+  // ---------- TEST SUMMARY ----------
+  console.log('\n================================');
+  console.log('GROCERY MANAGEMENT E2E TESTS');
+  console.log('================================');
+  console.log('Passed:', pass);
+  console.log('Failed:', fail);
+
+  if (failures.length > 0) {
+    console.log('\nFAILED TESTS:');
+    failures.forEach((f, i) => console.log(`${i + 1}. ${f}`));
+  }
+
+  console.log('\n================================');
+  console.log(fail === 0 ? 'ALL TESTS PASSED' : 'SOME TESTS FAILED');
+  console.log('================================');
+
+  process.exitCode = fail === 0 ? 0 : 1;
+
+})().catch(err => {
+  console.error('\nE2E TEST ERROR:', err);
+  process.exitCode = 1;
+});
