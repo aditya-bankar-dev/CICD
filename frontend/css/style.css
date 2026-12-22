@@ -1,0 +1,65 @@
+:root{--navy:#0b1f3a;--green:#16a34a;--green-d:#15803d;--bg:#f1f5f9;--card:#fff;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--side:240px}
+[data-bs-theme=dark]{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--line:#334155}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;margin:0}
+.app{display:flex;min-height:100vh}
+.sidebar{width:var(--side);background:var(--navy);color:#cbd5e1;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:100;transition:transform .25s}
+.brand{padding:20px;font-weight:700;font-size:1.15rem;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}.brand i{color:var(--green);margin-right:8px}
+.nav-link-x{display:flex;align-items:center;gap:12px;padding:11px 20px;color:#cbd5e1;text-decoration:none;border-left:3px solid transparent;transition:.15s}
+.nav-link-x:hover{background:rgba(255,255,255,.06);color:#fff}.nav-link-x.active{background:rgba(22,163,74,.15);color:#fff;border-left-color:var(--green)}
+.content{margin-left:var(--side);flex:1;min-width:0}
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.page{padding:24px;animation:fade .3s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.cardx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.stat{display:flex;align-items:center;gap:14px;transition:.2s}.stat:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,23,42,.1)}
+.stat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:rgba(22,163,74,.12);color:var(--green)}
+.stat .lb{color:var(--muted);font-size:.8rem}.stat .vl{font-size:1.35rem;font-weight:700}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}.btn-green:hover{background:var(--green-d);color:#fff}
+.table>:not(caption)>*>*{background:transparent;color:var(--text);border-color:var(--line)}
+.form-control,.form-select{background:var(--card);color:var(--text);border-color:var(--line)}
+#toasts{position:fixed;top:16px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.toastx{padding:12px 18px;border-radius:10px;color:#fff;min-width:240px;box-shadow:0 6px 20px rgba(0,0,0,.2);animation:fade .25s}
+.toastx.success{background:var(--green)}.toastx.error{background:#dc2626}.toastx.info{background:var(--navy)}
+#loader{position:fixed;inset:0;background:rgba(15,23,42,.35);display:none;place-items:center;z-index:3000}
+#loader.on{display:grid}.spin{width:48px;height:48px;border:5px solid #fff;border-top-color:var(--green);border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.prod{cursor:pointer;transition:.15s}.prod:hover{border-color:var(--green);transform:translateY(-2px)}
+.cart-scroll{max-height:300px;overflow:auto}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login-hero{background:linear-gradient(135deg,var(--navy),#12365f);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:60px}
+.login-hero h1{font-weight:800}.login-hero i{color:var(--green)}
+.login-form{display:grid;place-items:center;padding:30px}
+@media(max-width:991px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none}.content{margin-left:0}.login-wrap{grid-template-columns:1fr}.login-hero{display:none}}
+
+/* Vijayalakshmi Grocery Store login branding */
+.store-brand-logo{width:min(280px,70%);aspect-ratio:1;object-fit:contain;align-self:flex-start;margin:0 0 24px;border-radius:50%;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.login-hero h1{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.2}
+.login-form-logo{display:block;width:112px;height:112px;object-fit:contain;border-radius:50%;margin:0 auto 18px}
+@media(max-width:991px){.login-hero{display:flex;align-items:center;text-align:center;padding:30px 20px 12px;min-height:auto;background:transparent}.store-brand-logo{width:110px;margin:0 auto 10px}.login-hero h1{font-size:1.45rem}.login-hero p,.login-hero ul{display:none}.login-form{padding:18px}}
+
+/* Storefront photo background for Vijayalakshmi login page */
+.login-wrap{
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  grid-template-columns:1.1fr 1fr;
+  background:
+    linear-gradient(90deg,rgba(3,20,12,.60) 0%,rgba(3,20,12,.35) 48%,rgba(3,20,12,.48) 100%),
+    url("../assets/vijayalakshmi-storefront.png") center center / cover no-repeat;
+}
+.login-wrap>*{position:relative;z-index:1}
+.login-hero{background:transparent;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.login-form{background:transparent}
+.login-form .cardx{
+  background:rgba(255,255,255,.94);
+  color:#172033;
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 18px 55px rgba(0,0,0,.28);
+  backdrop-filter:blur(10px);
+}
+.login-form .cardx .text-muted{color:#64748b!important}
+@media(max-width:991px){
+  .login-wrap{grid-template-columns:1fr;background-position:center}
+  .login-hero{display:none}
+  .login-form{min-height:100vh;padding:22px}
+}
+
+.flash{animation:flashrow 3.5s ease-out}@keyframes flashrow{from{background:rgba(22,163,74,.38)}to{background:transparent}}
